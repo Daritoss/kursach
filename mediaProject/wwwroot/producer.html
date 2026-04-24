@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продюсер - Медиацентр Полимер</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-video"></i>
+                <h2>Медиацентр</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="my-tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Мои проекты</span>
+                </a>
+                <a href="#" class="nav-item" data-page="team">
+                    <i class="fas fa-users"></i>
+                    <span>Команда</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span id="userName">Продюсер</span>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Выход</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1 id="pageTitle">Мои проекты</h1>
+            </div>
+
+            <div class="content-body">
+                <div class="page active" id="my-tasksPage">
+                <div class="error-message" id="producerMessage"></div>
+                <h3 style="margin-bottom: 12px;">Проекты, назначенные директором</h3>
+                <div class="users-grid" id="projectsList"></div>
+
+                <h3 style="margin: 20px 0 12px;">Задачи выбранного проекта</h3>
+                <div class="tasks-grid" id="tasksList">
+                    <!-- Пример задачи 1 -->
+                    <div class="task-card" onclick="showTaskModal(1)" style="cursor: pointer;">
+                        <div class="task-card-header">
+                            <div>
+                                <h3>Интервью с ректором</h3>
+                                <span class="task-status new">Новая</span>
+                            </div>
+                        </div>
+                        <div class="task-card-body">
+                            Провести интервью с ректором СПбПУ о планах развития университета на 2024 год.
+                        </div>
+                        <div class="task-card-footer">
+                            <div class="task-deadline">
+                                <i class="fas fa-clock"></i>
+                                07.02.2026, 10:00
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Пример задачи 2 -->
+                    <div class="task-card" onclick="showTaskModal(2)" style="cursor: pointer;">
+                        <div class="task-card-header">
+                            <div>
+                                <h3>Репортаж о научной выставке</h3>
+                                <span class="task-status in-progress">В работе</span>
+                            </div>
+                        </div>
+                        <div class="task-card-body">
+                            Снять репортаж о ежегодной научной выставке студентов.
+                        </div>
+                        <div class="task-card-footer">
+                            <div class="task-deadline">
+                                <i class="fas fa-clock"></i>
+                                04.02.2026, 10:00
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="teamPage">
+                <div class="users-grid" id="teamList">
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Сидоров Сергей Сергеевич</h3>
+                        <p class="user-role">Журналист</p>
+                    </div>
+
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Алексеева Анна Андреевна</h3>
+                        <p class="user-role">Дизайнер</p>
+                    </div>
+
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Николаев Николай Николаевич</h3>
+                        <p class="user-role">Фотограф</p>
+                    </div>
+
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Михайлов Михаил Михайлович</h3>
+                        <p class="user-role">Видеограф</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="modalTaskTitle"></h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalTaskBody">
+                <div class="task-details-grid">
+                    <div class="task-section">
+                        <h3><i class="fas fa-info-circle"></i> Информация о задаче</h3>
+                        <p id="taskDescription"></p>
+                        <div class="task-meta">
+                            <div><strong>Дедлайн:</strong> <span id="taskDeadline"></span></div>
+                            <div><strong>Статус:</strong> <span id="taskStatus"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="task-section">
+                        <h3><i class="fas fa-paperclip"></i> Референсы и материалы</h3>
+                        <div id="attachmentsList"></div>
+                        
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label>Добавить материалы</label>
+                            <div class="file-upload-area" id="addFilesArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Добавить файлы</p>
+                                <input type="file" id="addFiles" multiple hidden>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-section">
+                        <h3><i class="fas fa-users"></i> Назначить исполнителей</h3>
+                        <form id="assignTeamForm">
+                            <div class="form-group">
+                                <label for="assignJournalist">Журналист</label>
+                                <select id="assignJournalist">
+                                    <option value="">Не назначен</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="assignDesigner">Дизайнер</label>
+                                <select id="assignDesigner">
+                                    <option value="">Не назначен</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="assignPhotographer">Фотограф</label>
+                                <select id="assignPhotographer">
+                                    <option value="">Не назначен</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="assignVideographer">Видеограф</label>
+                                <select id="assignVideographer">
+                                    <option value="">Не назначен</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Назначить
+                            </button>
+                        </form>
+                        <div id="assignedTeam"></div>
+                    </div>
+
+                    <div class="task-section full-width">
+                        <h3><i class="fas fa-comments"></i> Комментарии</h3>
+                        <div id="commentsList"></div>
+                        <form id="addCommentForm" style="margin-top: 16px;">
+                            <div class="form-group">
+                                <textarea id="commentText" rows="3" placeholder="Добавить комментарий..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Отправить
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/producer.js"></script>
+</body>
+</html>

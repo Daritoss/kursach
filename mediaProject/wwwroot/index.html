@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - Вход в Полимер</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-video" style="font-size: 48px; color: var(--accent-blue); margin-bottom: 16px;"></i>
+                <h1>Вход в Полимер</h1>
+                <p>Медиа-производство СПбПУ</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="error-message" id="errorMessage"></div>
+                
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Логин
+                    </label>
+                    <input type="text" id="username" name="username" placeholder="Введите логин" required autofocus>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Пароль
+                    </label>
+                    <input type="password" id="password" name="password" placeholder="Введите пароль" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Войти</span>
+                </button>
+            </form>
+            
+            <div style="margin-top: 24px; padding: 20px; background: var(--primary-blue); border-radius: 8px; border: 1px solid var(--border-color);">
+                <p style="color: var(--text-secondary); font-size: 13px; text-align: center; margin-bottom: 12px;">
+                    <i class="fas fa-info-circle"></i> <strong>Тестовые аккаунты:</strong>
+                </p>
+                <p style="color: var(--text-primary); font-size: 13px; text-align: center; margin-bottom: 8px;">
+                    director / producer / journalist / designer
+                </p>
+                <p style="color: var(--text-secondary); font-size: 13px; text-align: center;">
+                    <strong>Пароль:</strong> admin
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

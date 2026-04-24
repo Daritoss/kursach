@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Руководитель - Медиацентр Полимер</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-video"></i>
+                <h2>Медиацентр</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Задачи</span>
+                </a>
+                <a href="#" class="nav-item" data-page="create-task">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Создать задачу</span>
+                </a>
+                <a href="#" class="nav-item" data-page="users">
+                    <i class="fas fa-users"></i>
+                    <span>Сотрудники</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Отчеты</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-tie"></i>
+                    <span id="userName">Руководитель</span>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Выход</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1 id="pageTitle">Задачи</h1>
+                <button class="btn btn-primary" id="newTaskBtn">
+                    <i class="fas fa-plus"></i> Новая задача
+                </button>
+            </div>
+
+            <div class="content-body">
+                <div class="page active" id="tasksPage">
+                    <div class="filters">
+                    <input type="text" id="searchTasks" placeholder="Поиск задач..." class="search-input">
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">Все статусы</option>
+                        <option value="New">Новые</option>
+                        <option value="InProgress">В работе</option>
+                        <option value="UnderReview">На проверке</option>
+                        <option value="Accepted">Принято</option>
+                        <option value="Published">Опубликовано</option>
+                    </select>
+                </div>
+                <div class="error-message" id="tasksMessage"></div>
+                <div class="tasks-grid" id="tasksList">
+                    <!-- Пример задачи 1 -->
+                    <div class="task-card" onclick="showTaskDetails(1)" style="cursor: pointer;">
+                        <div class="task-card-header">
+                            <div>
+                                <h3>Интервью с ректором</h3>
+                                <span class="task-status new">Новая</span>
+                            </div>
+                        </div>
+                        <div class="task-card-body">
+                            Провести интервью с ректором СПбПУ о планах развития университета на 2027 год. Подготовить вопросы заранее.
+                        </div>
+                        <div class="task-card-footer">
+                            <div class="task-deadline">
+                                <i class="fas fa-clock"></i>
+                                07.02.2026, 10:00
+                            </div>
+                            <div class="task-assignee">
+                                <i class="fas fa-user"></i>
+                                Иванов И.И.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Пример задачи 2 -->
+                    <div class="task-card" onclick="showTaskDetails(2)" style="cursor: pointer;">
+                        <div class="task-card-header">
+                            <div>
+                                <h3>Репортаж о научной выставке</h3>
+                                <span class="task-status in-progress">В работе</span>
+                            </div>
+                        </div>
+                        <div class="task-card-body">
+                            Снять репортаж о ежегодной научной выставке студентов. Обязательно включить интервью с авторами лучших проектов.
+                        </div>
+                        <div class="task-card-footer">
+                            <div class="task-deadline">
+                                <i class="fas fa-clock"></i>
+                                04.02.2026, 10:00
+                            </div>
+                            <div class="task-assignee">
+                                <i class="fas fa-user"></i>
+                                Петров П.П.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Пример задачи 3 -->
+                    <div class="task-card" onclick="showTaskDetails(3)" style="cursor: pointer;">
+                        <div class="task-card-header">
+                            <div>
+                                <h3>Видео о спортивных достижениях</h3>
+                                <span class="task-status under-review">На проверке</span>
+                            </div>
+                        </div>
+                        <div class="task-card-body">
+                            Создать видеоролик о спортивных достижениях команды СПбПУ. Нужны кадры с соревнований и интервью со спортсменами.
+                        </div>
+                        <div class="task-card-footer">
+                            <div class="task-deadline overdue">
+                                <i class="fas fa-clock"></i>
+                                31.01.2026, 10:56
+                            </div>
+                            <div class="task-assignee">
+
+
+                                <i class="fas fa-user"></i>
+                                Сидоров С.С.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="createTaskPage">
+                <div class="form-container">
+                    <form id="createTaskForm">
+                        <div class="error-message" id="taskMessage"></div>
+                        <div class="form-group">
+                            <label for="taskTitle">Название задачи *</label>
+                            <input type="text" id="taskTitle" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDescription">Техническое задание *</label>
+                            <textarea id="taskDescription" rows="6" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="taskProducer">Продюсер *</label>
+                                <select id="taskProducer" required>
+                                    <option value="">Выберите продюсера</option>
+                                    <option value="1">Иванов Иван Иванович</option>
+                                    <option value="2">Петров Петр Петрович</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="taskDeadline">Дедлайн *</label>
+                                <input type="datetime-local" id="taskDeadline" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskSection">Рубрика</label>
+                            <select id="taskSection">
+                                <option value="">Без рубрики</option>
+                                <option value="1">Новости</option>
+                                <option value="2">События</option>
+                                <option value="3">Интервью</option>
+                                <option value="4">Репортажи</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Референсы и материалы</label>
+                            <div class="file-upload-area" id="fileUploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Перетащите файлы сюда или нажмите для выбора</p>
+                                <input type="file" id="taskFiles" multiple hidden>
+                            </div>
+                            <div id="filesList" class="files-list"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelTaskBtn">Отмена</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check"></i> Создать задачу
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="page" id="usersPage">
+                <div class="form-container" style="margin-bottom: 24px;">
+                    <form id="createEmployeeForm">
+                        <div class="error-message" id="employeeMessage"></div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="employeeFullName">Фамилия и имя *</label>
+                                <input type="text" id="employeeFullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="employeeRole">Роль *</label>
+                                <select id="employeeRole" required>
+                                    <option value="">Выберите роль</option>
+                                    <option value="Director">Руководитель</option>
+                                    <option value="SectionProducer">Продюсер</option>
+                                    <option value="Editor">Редактор</option>
+                                    <option value="Journalist">Журналист</option>
+                                    <option value="Designer">Дизайнер</option>
+                                    <option value="Photographer">Фотограф</option>
+                                    <option value="Videographer">Видеограф</option>
+                                    <option value="TechnicalAdmin">Технический администратор</option>
+                                    <option value="Curator">Куратор</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="employeeLogin">Логин *</label>
+                                <input type="text" id="employeeLogin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="employeePassword">Пароль *</label>
+                                <input type="password" id="employeePassword" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Добавить сотрудника
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="users-grid" id="usersList">
+                    <!-- Пример сотрудника 1 -->
+                    <div class="user-card" onclick="showUserDetails(1)">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Иванов Иван Иванович</h3>
+                        <p class="user-role">Руководитель</p>
+                        <span class="user-badge">5 задач</span>
+                    </div>
+
+                    <!-- Пример сотрудника 2 -->
+                    <div class="user-card" onclick="showUserDetails(2)">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Петров Петр Петрович</h3>
+                        <p class="user-role">Продюсер</p>
+                        <span class="user-badge">3 задачи</span>
+                    </div>
+
+                    <!-- Пример сотрудника 3 -->
+                    <div class="user-card" onclick="showUserDetails(3)">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Сидоров Сергей Сергеевич</h3>
+                        <p class="user-role">Журналист</p>
+                        <span class="user-badge">2 задачи</span>
+                    </div>
+
+                    <!-- Пример сотрудника 4 -->
+                    <div class="user-card" onclick="showUserDetails(4)">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Алексеева Анна Андреевна</h3>
+                        <p class="user-role">Дизайнер</p>
+                        <span class="user-badge">4 задачи</span>
+                    </div>
+
+                    <!-- Пример сотрудника 5 -->
+                    <div class="user-card" onclick="showUserDetails(5)">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Николаев Николай Николаевич</h3>
+                        <p class="user-role">Фотограф</p>
+                        <span class="user-badge">1 задача</span>
+                    </div>
+
+                    <!-- Пример сотрудника 6 -->
+                    <div class="user-card" onclick="showUserDetails(6)">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Михайлов Михаил Михайлович</h3>
+                        <p class="user-role">Видеограф</p>
+                        <span class="user-badge">2 задачи</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="reportsPage">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalTasks">0</h3>
+                            <p>Всего задач</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activeTasks">0</h3>
+                            <p>В работе</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="completedTasks">0</h3>
+                            <p>Завершено</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="overdueTasks">0</h3>
+                            <p>Просрочено</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions" style="margin-top: 16px;">
+                    <button type="button" class="btn btn-primary" id="downloadReportTxtBtn">
+                        <i class="fas fa-file-download"></i> Сформировать отчет (.txt)
+                    </button>
+                </div>
+                <div class="error-message" id="reportsMessage"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTaskTitle"></h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalTaskBody"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalUserName"></h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalUserBody"></div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/director.js"></script>
+</body>
+</html>
+
